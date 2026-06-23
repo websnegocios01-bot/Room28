@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Room 28 · Peluquería · Gràcia, Barcelona</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --orange:#FF5A36;
+  --orange2:#E8431F;
+  --pink:#FF8FB3;
+  --cream:#FFF8F0;
+  --black:#161412;
+  --dark:#1F1B17;
+  --surface:#272220;
+  --text:#EDE6DC;
+  --muted:rgba(237,230,220,.45);
+  --border:rgba(255,90,54,.18);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Space Grotesk',sans-serif;color:var(--text);background:var(--black);overflow-x:hidden;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:26px 60px;display:flex;justify-content:space-between;align-items:center;transition:all .4s;}
+nav.sc{padding:14px 60px;background:rgba(22,20,18,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Archivo Black',sans-serif;font-size:20px;color:#fff;letter-spacing:-.02em;}
+.nav-logo span{color:var(--orange);}
+.nav-links{display:flex;gap:36px;align-items:center;}
+.nav-links a{text-decoration:none;font-size:13px;font-weight:500;color:var(--muted);transition:color .2s;}
+.nav-links a:hover{color:var(--orange);}
+.nav-cta{background:var(--orange)!important;color:var(--black)!important;padding:11px 26px!important;border-radius:30px!important;font-weight:700!important;}
+.nav-cta:hover{background:var(--pink)!important;}
+
+#hero{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;background:var(--dark);}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:150px 60px 70px;position:relative;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;background:rgba(255,90,54,.12);border:1px solid var(--border);color:var(--orange);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:8px 18px;border-radius:30px;margin-bottom:32px;width:fit-content;}
+.hero-title{font-family:'Archivo Black',sans-serif;font-size:clamp(48px,7vw,86px);line-height:.95;color:#fff;letter-spacing:-.02em;margin-bottom:24px;}
+.hero-title span{color:var(--orange);display:block;}
+.hero-p{font-size:16px;color:var(--muted);line-height:1.8;max-width:420px;margin-bottom:40px;font-weight:300;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-orange{background:var(--orange);color:var(--black);padding:15px 34px;border-radius:30px;font-size:13px;font-weight:700;text-decoration:none;transition:all .25s;display:inline-flex;align-items:center;gap:8px;}
+.btn-orange:hover{background:var(--pink);transform:translateY(-2px);box-shadow:0 12px 28px rgba(255,90,54,.35);}
+.btn-line3{border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);padding:15px 34px;border-radius:30px;font-size:13px;font-weight:500;text-decoration:none;transition:all .25s;}
+.btn-line3:hover{border-color:var(--orange);color:var(--orange);}
+.hero-rating{display:flex;align-items:center;gap:14px;margin-top:44px;padding-top:28px;border-top:1px solid var(--border);}
+.hr-stars{color:var(--orange);font-size:18px;}
+.hr-text{font-size:13px;color:var(--muted);}
+.hr-text strong{color:#fff;font-weight:700;}
+
+.hero-right{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--orange) 0%,var(--orange2) 60%,#C73214 100%);}
+.hero-right-content{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:60px;}
+.hr-bignum{font-family:'Archivo Black',sans-serif;font-size:clamp(90px,14vw,160px);color:rgba(0,0,0,.12);line-height:1;text-align:center;}
+.hr-float{position:absolute;background:var(--black);color:#fff;padding:20px 26px;border-radius:16px;}
+.hrf-1{top:14%;left:8%;}
+.hrf-2{bottom:18%;right:10%;}
+.hrf-label{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);margin-bottom:4px;}
+.hrf-val{font-family:'Archivo Black',sans-serif;font-size:18px;}
+
+.mq-wrap{background:var(--orange);padding:16px 0;overflow:hidden;}
+.mq-track{display:flex;width:max-content;animation:mqm 24s linear infinite;}
+.mq-item{font-family:'Archivo Black',sans-serif;font-size:14px;color:var(--black);white-space:nowrap;padding:0 36px;display:flex;align-items:center;gap:16px;}
+.mq-d{width:5px;height:5px;border-radius:50%;background:rgba(0,0,0,.4);}
+@keyframes mqm{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+#servicios{padding:110px 60px;background:var(--black);}
+.serv-inner{max-width:1200px;margin:0 auto;}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:64px;flex-wrap:wrap;gap:20px;}
+.eyebrow2{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);margin-bottom:14px;}
+.sh-h{font-family:'Archivo Black',sans-serif;font-size:clamp(34px,4.2vw,54px);color:#fff;line-height:.98;}
+.sh-h span{color:var(--orange);}
+.sh-p{font-size:14px;color:var(--muted);max-width:280px;text-align:right;}
+
+.serv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.serv-card{background:var(--surface);padding:42px 32px;position:relative;overflow:hidden;transition:background .3s;}
+.serv-card:hover{background:#322B27;}
+.serv-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .4s ease;}
+.serv-card:hover::before{transform:scaleX(1);}
+.serv-emoji{font-size:36px;margin-bottom:18px;display:block;}
+.serv-name{font-family:'Archivo Black',sans-serif;font-size:19px;color:#fff;margin-bottom:10px;}
+.serv-desc{font-size:13px;color:var(--muted);line-height:1.7;}
+
+#galeria{padding:110px 60px;background:var(--dark);}
+.gal-inner{max-width:1200px;margin:0 auto;}
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,200px);gap:14px;}
+.gal-item{border-radius:14px;overflow:hidden;position:relative;}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.gal-item:hover img{transform:scale(1.08);}
+.gal-item.big{grid-column:span 2;grid-row:span 2;}
+
+#resenas{padding:110px 60px;background:var(--black);}
+.res-inner{max-width:1200px;margin:0 auto;}
+.res-rating-row{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:60px;}
+.res-num-big{font-family:'Archivo Black',sans-serif;font-size:64px;color:#fff;}
+.res-stars-big{color:var(--orange);font-size:20px;}
+.res-count{font-size:13px;color:var(--muted);}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.res-card{background:var(--surface);padding:34px;position:relative;transition:background .3s;}
+.res-card:hover{background:#322B27;}
+.res-stars-sm{color:var(--orange);font-size:14px;margin-bottom:16px;}
+.res-text{font-size:14px;color:var(--text);line-height:1.75;margin-bottom:20px;font-style:italic;}
+.res-author{display:flex;align-items:center;gap:12px;}
+.res-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--pink));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;}
+.res-name{font-weight:700;font-size:13px;color:#fff;}
+.res-meta{font-size:11px;color:var(--muted);}
+
+#info{padding:0;background:var(--dark);overflow:hidden;}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;min-height:440px;}
+.info-left{padding:80px 60px;display:flex;flex-direction:column;justify-content:center;}
+.info-h{font-family:'Archivo Black',sans-serif;font-size:42px;color:#fff;line-height:1.0;margin-bottom:32px;}
+.info-h span{color:var(--orange);}
+.info-row{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.08);text-decoration:none;color:rgba(237,230,220,.75);font-size:14px;transition:padding-left .25s,color .2s;}
+.info-row:hover{padding-left:8px;color:#fff;}
+.info-icon{font-size:18px;width:24px;text-align:center;}
+.info-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:2px;}
+.info-right{background:url('https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=900&q=80') center/cover no-repeat;position:relative;}
+.info-right::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,90,54,.3),rgba(22,20,18,.5));}
+.info-hours-card{position:absolute;bottom:36px;right:36px;background:rgba(22,20,18,.92);border-radius:14px;padding:24px 28px;}
+.ih-title{font-family:'Archivo Black',sans-serif;font-size:16px;color:#fff;margin-bottom:12px;}
+.ih-row{display:flex;justify-content:space-between;gap:20px;font-size:12px;padding:5px 0;color:var(--muted);}
+.ih-row span:last-child{color:#fff;font-weight:600;}
+
+#cta{padding:130px 60px;background:var(--orange);text-align:center;position:relative;overflow:hidden;}
+#cta::before{content:'ROOM 28';position:absolute;font-family:'Archivo Black',sans-serif;font-size:clamp(100px,16vw,240px);color:rgba(0,0,0,.06);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;}
+.cta-h{font-family:'Archivo Black',sans-serif;font-size:clamp(40px,5.5vw,72px);color:var(--black);line-height:.95;margin-bottom:20px;position:relative;z-index:1;}
+.cta-p{font-size:15px;color:rgba(22,20,18,.7);margin-bottom:40px;position:relative;z-index:1;}
+.btn-black2{display:inline-flex;align-items:center;gap:10px;background:var(--black);color:#fff;padding:16px 40px;border-radius:30px;font-size:13px;font-weight:700;text-decoration:none;position:relative;z-index:1;transition:all .25s;}
+.btn-black2:hover{background:#fff;color:var(--black);transform:translateY(-2px);}
+
+footer{background:var(--black);border-top:1px solid var(--border);padding:32px 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+.foot-logo{font-family:'Archivo Black',sans-serif;font-size:16px;color:#fff;}
+.foot-logo span{color:var(--orange);}
+.foot-copy{font-size:12px;color:rgba(237,230,220,.25);}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:960px){
+  nav{padding:16px 24px;}
+  .nav-links{display:none;}
+  #hero{grid-template-columns:1fr;}
+  .hero-left{padding:110px 24px 50px;}
+  .hero-right{height:300px;}
+  #servicios,#galeria,#resenas,#cta{padding:70px 24px;}
+  .serv-grid{grid-template-columns:1fr;}
+  .gal-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,160px);}
+  .gal-item.big{grid-column:span 2;grid-row:span 1;}
+  .res-grid{grid-template-columns:1fr;}
+  .info-grid{grid-template-columns:1fr;}
+  .info-right{height:280px;}
+  .info-hours-card{right:24px;left:24px;bottom:24px;}
+  .sh{flex-direction:column;align-items:flex-start;}
+  .sh-p{text-align:left;}
+  footer{flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<nav id="main-nav">
+  <div class="nav-logo">Room<span>28</span></div>
+  <div class="nav-links">
+    <a href="#servicios">Servicios</a>
+    <a href="#resenas">Reseñas</a>
+    <a href="tel:+34931656020" class="nav-cta">Reservar</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">🔥 Peluquería · Gràcia, Barcelona</div>
+    <h1 class="hero-title">No salgas<br><span>igual.</span></h1>
+    <p class="hero-p">Color, cortes con personalidad y mullets que no encontrarás en cualquier sitio. Room 28 entiende lo que pides y lo hace realidad.</p>
+    <div class="hero-btns">
+      <a href="tel:+34931656020" class="btn-orange">✂ Reservar cita</a>
+      <a href="#servicios" class="btn-line3">Ver servicios</a>
+    </div>
+    <div class="hero-rating">
+      <span class="hr-stars">★★★★★</span>
+      <span class="hr-text"><strong>4,5</strong> · 222 reseñas en Google</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-content">
+      <div class="hr-bignum">28</div>
+    </div>
+    <div class="hero-float hrf-1">
+      <div class="hrf-label">Reseñas</div>
+      <div class="hrf-val">222</div>
+    </div>
+    <div class="hero-float hrf-2">
+      <div class="hrf-label">Valoración</div>
+      <div class="hrf-val">4,5★</div>
+    </div>
+  </div>
+</section>
+
+<div class="mq-wrap">
+  <div class="mq-track">
+    <div class="mq-item">Colorimetría<span class="mq-d"></span></div>
+    <div class="mq-item">Mullets<span class="mq-d"></span></div>
+    <div class="mq-item">Cortes con Personalidad<span class="mq-d"></span></div>
+    <div class="mq-item">222 Reseñas<span class="mq-d"></span></div>
+    <div class="mq-item">Colorimetría<span class="mq-d"></span></div>
+    <div class="mq-item">Mullets<span class="mq-d"></span></div>
+    <div class="mq-item">Cortes con Personalidad<span class="mq-d"></span></div>
+    <div class="mq-item">222 Reseñas<span class="mq-d"></span></div>
+  </div>
+</div>
+
+<section id="servicios">
+  <div class="serv-inner">
+    <div class="sh reveal">
+      <div>
+        <div class="eyebrow2">Lo que hacemos</div>
+        <h2 class="sh-h">Servicios con<br><span>actitud</span></h2>
+      </div>
+      <p class="sh-p">Técnica real, sin miedo a salirte de lo de siempre.</p>
+    </div>
+    <div class="serv-grid reveal">
+      <div class="serv-card">
+        <span class="serv-emoji">🎨</span>
+        <div class="serv-name">Colorimetría</div>
+        <p class="serv-desc">"Entienden de colorimetría y saben adaptar el tono a lo que buscas sin dañar el pelo" — palabras de nuestras clientas.</p>
+      </div>
+      <div class="serv-card">
+        <span class="serv-emoji">✂️</span>
+        <div class="serv-name">Cortes & Mullets</div>
+        <p class="serv-desc">Cortes con personalidad, sin salir como de otra década. Justo lo que pides, bien ejecutado.</p>
+      </div>
+      <div class="serv-card">
+        <span class="serv-emoji">💫</span>
+        <div class="serv-name">Estilismo Completo</div>
+        <p class="serv-desc">Un equipo que te escucha de verdad antes de coger las tijeras. Sin sorpresas, sin excusas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="gal-inner">
+    <div class="sh reveal">
+      <div>
+        <div class="eyebrow2">Nuestro trabajo</div>
+        <h2 class="sh-h">Estilos que<br><span>hablan solos</span></h2>
+      </div>
+    </div>
+    <div class="gal-grid reveal">
+      <div class="gal-item big"><img src="https://images.unsplash.com/photo-1522336572468-97b06e8ef143?w=700&q=80" alt="Color"></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=400&q=80" alt="Corte"></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=400&q=80" alt="Estilo"></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1519415510236-718bdfcd89c1?w=400&q=80" alt="Tratamiento"></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=400&q=80" alt="Resultado"></div>
+    </div>
+  </div>
+</section>
+
+<section id="resenas">
+  <div class="res-inner">
+    <div class="res-rating-row reveal">
+      <div class="res-num-big">4,5</div>
+      <div>
+        <div class="res-stars-big">★★★★☆</div>
+        <div class="res-count">222 reseñas en Google Maps</div>
+      </div>
+    </div>
+    <div class="res-grid reveal">
+      <div class="res-card">
+        <div class="res-stars-sm">★★★★★</div>
+        <p class="res-text">"Sales siempre con el pelo mejor de lo que entras, tanto en calidad como en color. He probado varias peluquerías y siempre acabo volviendo."</p>
+        <div class="res-author"><div class="res-av">A</div><div><div class="res-name">AVR · Local Guide</div><div class="res-meta">15 reseñas · hace 1 mes</div></div></div>
+      </div>
+      <div class="res-card">
+        <div class="res-stars-sm">★★★★★</div>
+        <p class="res-text">"Es mi peluquería de confianza. Siempre atendida por Bella, hace magia con el pelo y siempre sabe lo que quieres. Mi mullet no han conocido otras manos."</p>
+        <div class="res-author"><div class="res-av">S</div><div><div class="res-name">Sandra M.</div><div class="res-meta">hace 2 meses</div></div></div>
+      </div>
+      <div class="res-card">
+        <div class="res-stars-sm">★★★★★</div>
+        <p class="res-text">"Salí súper contenta con un mullet cortito. Es muy difícil encontrar una peluquería que corte bien y no salgas como una abuela. Gran profesional."</p>
+        <div class="res-author"><div class="res-av">A</div><div><div class="res-name">Alison Rodríguez</div><div class="res-meta">hace 1 mes</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="info">
+  <div class="info-grid">
+    <div class="info-left reveal">
+      <div class="eyebrow2">Encuéntranos</div>
+      <h2 class="info-h">Visítanos en<br><span>Gràcia</span></h2>
+      <a href="tel:+34931656020" class="info-row">
+        <span class="info-icon">📞</span>
+        <div><div class="info-label">Teléfono</div>931 65 60 20</div>
+      </a>
+      <div class="info-row">
+        <span class="info-icon">📍</span>
+        <div><div class="info-label">Dirección</div>Carrer de la Llibertat, 28 · Gràcia, Barcelona</div>
+      </div>
+      <a href="https://facebook.com" target="_blank" class="info-row">
+        <span class="info-icon">📘</span>
+        <div><div class="info-label">Facebook</div>Síguenos para ver más looks</div>
+      </a>
+    </div>
+    <div class="info-right">
+      <div class="info-hours-card">
+        <div class="ih-title">Horario</div>
+        <div class="ih-row"><span>Martes – Sábado</span><span>10:00 – 19:30</span></div>
+        <div class="ih-row"><span>Domingo – Lunes</span><span>Cerrado</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cta">
+  <h2 class="cta-h">Reserva tu<br>cita ahora</h2>
+  <p class="cta-p">Carrer de la Llibertat, 28 · Gràcia, Barcelona</p>
+  <a href="tel:+34931656020" class="btn-black2">📞 931 65 60 20 · Llamar ahora</a>
+</section>
+
+<footer>
+  <div class="foot-logo">Room<span>28</span></div>
+  <div class="foot-copy">© 2025 Room 28 · Gràcia, Barcelona</div>
+</footer>
+
+<script>
+const nav=document.getElementById('main-nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('sc',window.scrollY>60));
+const revEls=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*100);obs.unobserve(e.target);}});
+},{threshold:0.1});
+revEls.forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
